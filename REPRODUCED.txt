@@ -1,0 +1,22 @@
+Replication record, 17 December 2026
+A scale break in a public proxy voting panel, version 1.0
+
+A fresh directory contained only the project files. All result files,
+the exhibits and the PDF were removed in that copy and built again.
+Verified input cache kept outside the copy.
+CPython 3.12.14, standard library for the main replication.
+10 result files and the LaTeX exhibits match byte for byte.
+The separate holdings reconstruction used DuckDB 1.4.4 with twelve
+hash-checked files. The 1,635-row March extract matches byte for byte.
+Three XeLaTeX passes, TeX Live 2024. All 14 pages agree in extracted
+layout text and in a 72 dpi rendering. Embedded Times New Roman and
+TeX Gyre Termes Math, 12 bp body.
+
+A separate arithmetic implementation checked the meeting counts,
+the two tied optimum cuts by exact integer products, the median
+position discrepancies, the matched averages, the reversion counts,
+the five/six exception boundary and the three Pinnacle West amounts.
+The panel was checked at its published snapshot. The underlying XML
+blocks were not reconstructed. Checks performed by Astra.
+PDF SHA-256  02938113a7012888de39c483dcb436946f23722c1c80fa67f758ed3c3be1b500
+LaTeX SHA-256  2db128becc71e1310ca5124e3fc6d6cbde1dbd0206ca5fa26c2ea4b4dbbe7889

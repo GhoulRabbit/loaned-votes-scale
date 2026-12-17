@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the replication version used."
+title: "A scale break in a public proxy voting panel"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/GhoulRabbit/loaned-votes-scale"
+url: "https://ghoulrabbit.github.io/loaned-votes-scale/"
+preferred-citation:
+  type: report
+  title: "A scale break in a public proxy voting panel"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  institution:
+    name: "Qiuzhen College, Tsinghua University"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0"

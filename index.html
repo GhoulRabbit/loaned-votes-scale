@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A scale break in a public proxy voting panel · Zirun Nie</title>
+<meta name="description" content="An audit of a public Form N-PX panel using index peers and Form N-PORT holdings. Integer scale changes, a ranking reversal and sharp limits on corrections with contaminated observations.">
+<meta name="citation_title" content="A scale break in a public proxy voting panel">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/loaned-votes-scale/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/loaned-votes-scale/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"A scale break in a public proxy voting panel","alternativeHeadline":"代理投票数据中借出股数的尺度变化","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"inLanguage":"en","datePublished":"2026-12-17","version":"1.0","url":"https://ghoulrabbit.github.io/loaned-votes-scale/","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/loaned-votes-scale/paper.pdf","encodingFormat":"application/pdf"},"keywords":["Form N-PX","Form N-PORT","securities lending","proxy voting","shares on loan","index funds","投票权","借出股数"]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(26px,6vw,70px) max(22px,4vw);max-width:860px;color:#182322;background:#fafaf7;font:1.17rem/1.6 Georgia,"Times New Roman",serif}h1,h2{line-height:1.16;letter-spacing:-.023em;font-weight:normal}h1{font-size:clamp(2rem,5.2vw,3.34rem);margin:.42em 0}h2{font-size:1.55rem;margin-top:1.5em}a{color:#125651;text-underline-offset:.17em}a:focus-visible{outline:3px solid #be7028}header,footer{font: .91rem/1.55 system-ui,sans-serif;color:#465754}header{border-top:2px solid #183b37;padding-top:1em;letter-spacing:.1em;text-transform:uppercase}nav{display:flex;align-items:center;gap:1.15em;flex-wrap:wrap;margin:1.45em 0 1.7em;font:1rem/1.4 system-ui,sans-serif}nav a:first-child{background:#143e3a;color:white;text-decoration:none;padding:.62em 1.08em;border-radius:3px}.credit{font-size:1.05rem}footer{border-top:1px solid #a3ada8;margin-top:2.5em;padding-top:1em}.cite{overflow-wrap:anywhere}p[lang=zh-Hans]{font:1.06rem/1.85 "Songti SC",SimSun,serif}
+</style>
+</head>
+<body>
+<header>Corporate governance · Securities lending · Preprint</header>
+<main>
+<h1>A scale break in a public proxy voting panel</h1>
+<p class="credit">Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 1.0</p>
+<nav><a href="paper.pdf">Read the paper</a><a href="https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0">Fixed version</a><a href="https://github.com/GhoulRabbit/loaned-votes-scale/blob/v1.0/DATA.md">Data</a><a href="https://github.com/GhoulRabbit/loaned-votes-scale/blob/v1.0/README.md">Replication</a></nav>
+<h2>Can shares on loan exceed the fund’s position?</h2>
+<p>A public Form N-PX panel gives one S&amp;P 500 fund 972,257 shares on loan at a single company. The fund’s own nearby portfolio report implies 88,387. The first number is exactly eleven times the second. One year earlier the same two sources differed at that issuer by a factor of nine.</p>
+<p>An audit of 82 positive loans uses three index peers and a separate check against Form N-PORT. A rule based on exact multiples reduces the median position error against peers from about 270% to 0.56%, yet it fails badly at one meeting. The paper gives sharp bounds on the ranking of two panel means without requiring any particular divisor.</p>
+<p>The analysis concerns a derived research panel. It leaves the cause and the correct individual balances open.</p>
+<h2 lang="zh-Hans">代理投票数据中借出股数的尺度变化</h2>
+<p lang="zh-Hans">基金投票时借出了多少股票？投票记录里的借出股数为什么比持仓还大？本文用同一指数的其他基金和季末持仓交叉核对，发现一份公开数据的借出股数先集中于 9 的倍数，后来集中于 11 的倍数。两只基金按 1,471 场共同会议计算的借出比例排名随口径反转。文中保留反例，给出允许若干场估算失准时仍成立的精确上界。</p>
+<h2>Citation</h2>
+<p class="cite">Nie, Zirun (2026). <em>A scale break in a public proxy voting panel.</em> Version 1.0. <a href="https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0">https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0</a></p>
+</main>
+<footer>Astra, an OpenAI AI assistant, identified the discrepancy, developed the analysis and bounds, wrote and ran the replication code, and prepared the manuscript.</footer>
+</body>
+</html>
