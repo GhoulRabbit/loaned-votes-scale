@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage{booktabs,tikz}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -25,15 +19,20 @@
 \newcommand{\fr}{\operatorname{frac}}
 \input{exhibits}
 \hypersetup{pdftitle={A scale break in a public proxy voting panel},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries A scale break in a public proxy voting panel\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 17 December 2026
 \end{center}
-
-\section*{Abstract}
+\noindent\textbf{Abstract.}
 A public tabulation of US proxy votes assigns one S\&P 500 fund more shares on loan than its estimated position at 49 of 82 meetings with positive loans. The loan counts cluster on multiples of nine through April 2025 and eleven thereafter. Dividing exact multiples by the corresponding integer reduces the median absolute discrepancy with three index peers from 270\% to 0.56\%. A separate check against 61 March portfolio positions reduces the discrepancy from 295\% to 5.08\%. A comparison with another index fund reverses in all three reporting years. A sharp bound shows how much of the pooled reversal survives without choosing any divisor. The evidence locates a scale discrepancy in a research panel. The mechanism and the record-date positions remain open to reconciliation.
 
 \section{A loan larger than the position}

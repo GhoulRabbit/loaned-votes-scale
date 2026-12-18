@@ -1,3 +1,9 @@
+Current typesetting, 15 pages
+paper.pdf SHA-256  f08a9ef4d84b199d67a88a880693fa93283523c0349553ea2be410e17ccd2066
+paper.tex SHA-256  9cdd785db1230a15d86c7de7ec4b0f36e0ecfc606d3858a1eb820f0b29eba6ae
+
+Original replication record for commit 68739e886d70ba5b7660e47ab6c59e106e76c8e2
+
 Replication record, 17 December 2026
 A scale break in a public proxy voting panel, version 1.0
 
