@@ -33,9 +33,9 @@
 \vspace{3pt}Version 2.0, 22 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-In a public panel of proxy votes, SPDR loan counts concentrate on multiples of nine and then eleven. A second change affects the iShares fund used for comparison. For spring 2026, halving the iShares loans reduces the median discrepancy with 59 portfolio-based position estimates from 3.35\% to 0.32\%. Adjusting SPDR alone reverses the ordering of average loan fractions in all three years. Adjusting both leaves only two annual reversals. I give two ways to investigate the discrepancy. A lower bound on unaccounted votes tests whether addition across blocks can explain these multiples. A second calculation allows both loan scales to be unknown positive real numbers. Among 89 meetings with a positive loan in the year ending June 2026, at least five must miss a relative position benchmark by a factor greater than 1.10. Allowing five misses fixes their identities. Putting SPDR at or below iShares requires 22 misses with common scales, or 13 exemptions if their scales can vary by a factor of two. These are sharp sensitivities of a panel statistic. Actual record-date positions remain to be reconciled.
+In a public panel of proxy votes, SPDR loan counts concentrate on multiples of nine and then eleven. A second change affects the iShares fund used for comparison. For spring 2026, halving the iShares loans reduces the median discrepancy with 59 portfolio-based position estimates from 3.35\% to 0.32\%. Adjusting SPDR alone reverses the ordering of average loan fractions in all three years. Adjusting both leaves only two annual reversals. We give two ways to investigate the discrepancy. A lower bound on unaccounted votes tests whether addition across blocks can explain these multiples. A second calculation allows both loan scales to be unknown positive real numbers. Among 89 meetings with a positive loan in the year ending June 2026, at least five must miss a relative position benchmark by a factor greater than 1.10. Allowing five misses fixes their identities. Putting SPDR at or below iShares requires 22 misses with common scales, or 13 exemptions if their scales can vary by a factor of two. These are sharp sensitivities of a panel statistic. Actual record-date positions remain to be reconciled.
 
-\section{The comparison fund}
+\section{Benchmark selection in securities lending comparisons}
 
 At Revvity's April 2026 meeting, a public tabulation of proxy votes gives the iShares Core S\&P 500 ETF about 1,226,444 shares voted and 435,000 shares out on loan. A researcher who adds the two gets 1,661,444 shares. The fund's March statement shows 1,459,568 shares. One could attribute the difference to trading between the voting record date of March 2 and the portfolio date of March 31 \cite{RVTY}. There is a reason to look more closely.
 
@@ -46,7 +46,7 @@ The statement values the position at \$127,872,752.48 and the securities on loan
 \]
 This is exactly half the loan in the voting panel. Adding it to the votes gives about 1,443,944 shares. The votes for other stocks in the same portfolio imply an estimate of 1,446,622 for Revvity.
 
-This is the fund I used as a benchmark in the first version of this paper. The original discrepancy concerned the SPDR Portfolio S\&P 500 ETF. Consider the same arithmetic for that fund at Pinnacle West Capital's May 2025 meeting. The panel gives 44,538 votes and a loan of 972,257 shares. The March statement gives
+This is the fund we used as a benchmark in the first version of this paper. The original discrepancy concerned the SPDR Portfolio S\&P 500 ETF. Consider the same arithmetic for that fund at Pinnacle West Capital's May 2025 meeting. The panel gives 44,538 votes and a loan of 972,257 shares. The March statement gives
 \[
    141{,}333\,\frac{8{,}418{,}861.75}{13{,}461{,}968.25}
    =88{,}387,\qquad 11\cdot88{,}387=972{,}257 .
@@ -55,25 +55,25 @@ The previous year the multiple was nine. On both occasions the record date prece
 
 The comparison of the two funds changes twice. In the year ending June 2026, SPDR exceeds iShares by 1.150 percentage points in the panel. Rescaling SPDR alone gives iShares a lead of 0.069 points. Rescaling both restores a lead of 0.699 points to SPDR. The pooled comparison across three years still changes sign. Section~\ref{sec:rank} separates the original calculation from the new one.
 
-The distinction matters even if all three integers are suspect. Suppose the two funds hold each constituent in roughly the same proportion to each other as they hold nearby constituents on which they report no loan. How many departures from that relationship does it take to change the ranking? A departure might reflect a shift in fund size between record dates. It might instead cast doubt on the reported loan itself. I give an exact answer for each interpretation, allowing both scales to vary over the entire positive quadrant. Four named issuers suffice to bound both scales at the smallest feasible number of departures.
+The distinction matters even if all three integers are suspect. Suppose the two funds hold each constituent in roughly the same proportion to each other as they hold nearby constituents on which they report no loan. How many departures from that relationship does it take to change the ranking? A departure might reflect a shift in fund size between record dates. It might instead cast doubt on the reported loan itself. We give an exact answer for each interpretation, allowing both scales to vary over the entire positive quadrant. Four named issuers suffice to bound both scales at the smallest feasible number of departures.
 
-I use a fixed release of the Proxy Voting Panel \cite{Panel}. The evidence bears on the quantities available to someone using this release. A second public extraction provides vote instructions, permitting a test of one specific mechanism, addition across blocks in the last step of the panel parser. It supplies no independent loan amounts. The filing indexes identify the reports, but I have no reconciliation with a filing agent and have not reconstructed the underlying XML tables from scratch.
+We use a fixed release of the Proxy Voting Panel \cite{Panel}. The evidence bears on the quantities available to someone using this release. A second public extraction provides vote instructions, permitting a test of one specific mechanism, addition across blocks in the last step of the panel parser. It supplies no independent loan amounts. The filing indexes identify the reports, but we have no reconciliation with a filing agent and have not reconstructed the underlying XML tables from scratch.
 
-\subsection{Which inferences are exposed?}
+\subsection{Sensitivity of inferences to reporting scale}
 
 For one security at one meeting, write \(V\) for votes and \(L\) for the loan count in the panel. The share
 \[
              r=\frac{L}{V+L}
 \]
-has a tempting interpretation as the fraction of the position left on loan. The interpretation needs both quantities in the same units, complete coverage and consistent attribution. An omitted voted block or a block counted twice can upset it. Even correctly recorded numbers may refer to voting instructions given before a confirmation arrives \cite{Form}. I use \(r\) as a statistic of the panel, keeping those requirements visible.
+has a tempting interpretation as the fraction of the position left on loan. The interpretation needs both quantities in the same units, complete coverage and consistent attribution. An omitted voted block or a block counted twice can upset it. Even correctly recorded numbers may refer to voting instructions given before a confirmation arrives \cite{Form}. We use \(r\) as a statistic of the panel, keeping those requirements visible.
 
-The stakes depend on the outcome under study. Li and Zhu \cite{LZ} use the new direct disclosures in a measure that looks for a positive quarter-end loan followed by a zero at the record date. Every positive divisor preserves that zero test. An intensive measure such as \(r\) behaves differently. Vote Scores \cite{VS}, for example, displays a ratio formed by summing quantities across records. I give each matched meeting equal weight so that issuing more ballot items does not multiply the position. The two statistics have different weights but the same sensitivity to relative units. I make no adjustment to either cited study's results.
+The stakes depend on the outcome under study. Li and Zhu \cite{LZ} use the new direct disclosures in a measure that looks for a positive quarter-end loan followed by a zero at the record date. Every positive divisor preserves that zero test. An intensive measure such as \(r\) behaves differently. Vote Scores \cite{VS}, for example, displays a ratio formed by summing quantities across records. We give each matched meeting equal weight so that issuing more ballot items does not multiply the position. The two statistics have different weights but the same sensitivity to relative units. We make no adjustment to either cited study's results.
 
-Brav and Li \cite{BL} study voting utilization, comparing votes with reported institutional ownership at a preceding quarter end. Different allocations of authority can change that comparison. Here I keep the series and meeting fixed and ask whether votes and loans in a given row have comparable units. A high loan fraction alone says little about welfare. A lender trades lending income and voting opportunities against each other, and the information available to other market participants can change as well \cite{Nurisso}.
+Brav and Li \cite{BL} study voting utilization, comparing votes with reported institutional ownership at a preceding quarter end. Different allocations of authority can change that comparison. Here we keep the series and meeting fixed and ask whether votes and loans in a given row have comparable units. A high loan fraction alone says little about welfare. A lender trades lending income and voting opportunities against each other, and the information available to other market participants can change as well \cite{Nurisso}.
 
 \section{From proposals to positions}
 
-Under the enhanced disclosure rules the SEC calls for counts of shares voted and shares loaned and not recalled, separately by series for a multi-series fund \cite{Rule,Form}. The records cover the three reporting years ending June 30 in 2024, 2025 and 2026. I use four portfolios tracking the S\&P 500 and one additional portfolio from the focal family. They are the SPDR fund (S), iShares Core S\&P 500 ETF (I), Vanguard 500 Index Fund (Vanguard), Fidelity 500 Index Fund (Fidelity) and SPDR MSCI USA Gender Diversity Index ETF (G). All use the panel's labels. I match by series even when a public ticker or a trade name changes. G has a different mandate and serves only as a check using its own holdings.
+Under the enhanced disclosure rules the SEC calls for counts of shares voted and shares loaned and not recalled, separately by series for a multi-series fund \cite{Rule,Form}. The records cover the three reporting years ending June 30 in 2024, 2025 and 2026. We use four portfolios tracking the S\&P 500 and one additional portfolio from the focal family. They are the SPDR fund (S), iShares Core S\&P 500 ETF (I), Vanguard 500 Index Fund (Vanguard), Fidelity 500 Index Fund (Fidelity) and SPDR MSCI USA Gender Diversity Index ETF (G). All use the panel's labels. We match by series even when a public ticker or a trade name changes. G has a different mandate and serves only as a check using its own holdings.
 
 \begin{table}[htbp]
 \caption{Series and meeting coverage}\label{tab:coverage}
@@ -90,15 +90,15 @@ Fund & Series & Meeting keys & Retained & Positive loans\\
 
 The public parser \cite{Panel} groups blocks by fund, company and meeting. It drops blocks with fewer than one tenth of the votes in the largest block at that meeting, combines matching proposal descriptions and discards repeated signatures of voting directions and quantities. It sums the loan field across retained distinct blocks for a proposal. This rule need not preserve a position if a filing repeats a position across different voting instructions. Equally, a retained block can already contain an anomalous quantity. Section~\ref{sec:add} separates part of this ambiguity with a second extraction.
 
-I require a nonempty CUSIP and use the meeting date, never the filing date, to pair funds. I take one pair of counts per key, using the maximum across proposals for each field. I require the range of \(V\) to be at most \(10^{-6}\) shares and that of \(L\) to be at most one share plus this tolerance. Empty positions drop out. These rules avoid counting a loan once for every director. No retained S position has a material loan range. A stricter analysis removes every loan range over \(10^{-6}\). Table~\ref{tab:coverage} gives the resulting base counts, and the replication files account for exclusions by reason.
+We require a nonempty CUSIP and use the meeting date, never the filing date, to pair funds. We take one pair of counts per key, using the maximum across proposals for each field. We require the range of \(V\) to be at most \(10^{-6}\) shares and that of \(L\) to be at most one share plus this tolerance. Empty positions drop out. These rules avoid counting a loan once for every director. No retained S position has a material loan range. A stricter analysis removes every loan range over \(10^{-6}\). Table~\ref{tab:coverage} gives the resulting base counts, and the replication files account for exclusions by reason.
 
-The sampling frame consists of the meetings in a selected panel. In particular, adding shares of different issuers gives more weight to issuers with more shares outstanding for a given value. I never add their share counts to calculate a fund's economic exposure.
+The sampling frame consists of the meetings in a selected panel. In particular, adding shares of different issuers gives more weight to issuers with more shares outstanding for a given value. We never add their share counts to calculate a fund's economic exposure.
 
-\section{Locating a change of scale}
+\section{Detection of scale changes}
 
-A pile of round lots can easily produce an impressive count of divisible loans. The useful distinction is that the favored integer changes within a single reporting year, and that the integers predict an independently observable quantity. I choose integers using loans alone, then bring in portfolios.
+A pile of round lots can easily produce an impressive count of divisible loans. The useful distinction is that the favored integer changes within a single reporting year, and that the integers predict an independently observable quantity. We choose integers using loans alone, then bring in portfolios.
 
-\subsection{A chronological scan}
+\subsection{Chronology of scale changes}
 
 Consider a candidate integer \(k\). On a set of consecutive integers of length divisible by \(k\), compare two reference distributions. One is uniform. The other puts weight \(1-\pi\) on the same uniform law and weight \(\pi\) on the uniform law restricted to multiples of \(k\). The log ratio evaluated at an integer \(l\) is
 \[
@@ -120,15 +120,15 @@ The resulting rule is
  \qquad
  A_i=V_i+L_i/k_i.
 \]
-Set \(k_i=1\) for zero loans. In the first segment 30 of 35 positive loans pass the divisibility test. In the second segment 19 of the next 20 pass. All 27 positive loans in the last filing pass the eleven test. Refitting on all three filings gives the same cut and divisors. So do weighting the score at 0.55 or 0.95 with a search up to 64, and restricting the search to 16 with twelve observations required on each side. The last filing is a chronological check on a rule fitted to earlier data. I saw the complete panel during discovery, so this is a retrospective exercise.
+Set \(k_i=1\) for zero loans. In the first segment 30 of 35 positive loans pass the divisibility test. In the second segment 19 of the next 20 pass. All 27 positive loans in the last filing pass the eleven test. Refitting on all three filings gives the same cut and divisors. So do weighting the score at 0.55 or 0.95 with a search up to 64, and restricting the search to 16 with twelve observations required on each side. The last filing is a chronological check on a rule fitted to earlier data. We saw the complete panel during discovery, so this is a retrospective exercise.
 
 Permuting the 55 counts across the original dates and repeating the entire search 999 times gives a largest improvement of 32.019, against 65.105 in calendar order. This comparison conditions on all the heaping in the observed counts. Its interpretation ends there. Exchangeability across dates and independent issuer histories would be strong additional assumptions.
 
-\subsection{The ordinary round-lot objection}
+\subsection{The round-lot explanation}
 
 The same scan on the whole-share observations of I and Fidelity selects 25 in both segments, with no gain from cutting the sample. Even here it would be hazardous to divide by 25. To see why, first construct a benchmark with which to test all three proposals.
 
-\section{How many shares should an index fund have?}
+\section{Expected shareholdings of an index fund}
 
 Suppose two portfolios hold a constituent at the same index weight \(w\), at price \(p\), with net assets \(M\) and \(M'\). Their positions are \(Mw/p\) and \(M'w/p\). The unknown security price and the sometimes difficult free-float adjustment both cancel in the ratio \(M/M'\). The ratio can move with fund flows. It is therefore useful to learn it locally, using other securities.
 
@@ -141,7 +141,7 @@ For a target meeting \(i\) and a peer \(j\) voting on the same security, use com
   \qquad
   B_i=\med_{j} B_{ij}.
 \]
-The index \(j\) ranges over I, Vanguard and Fidelity when S is the target. Only available estimates enter. For an even number I average the central pair. This calculation uses the peer's full tabulated total at the target, with a separate check requiring its loan to be zero. Estimating \(B_i\) uses neither the amount of S's loan nor its vote count at \(i\).
+The index \(j\) ranges over I, Vanguard and Fidelity when S is the target. Only available estimates enter. For an even number we average the central pair. This calculation uses the peer's full tabulated total at the target, with a separate check requiring its loan to be zero. Estimating \(B_i\) uses neither the amount of S's loan nor its vote count at \(i\).
 
 The proxy record date, which determines entitlement to vote, can be weeks before the meeting. The two portfolios at the target refer to the same security and meeting, but two control meetings close on the calendar can have very different record dates. Consequently a fund flow, index transition, portfolio sampling, or missing vote can hurt this estimator. It is possible to measure the combined discrepancy on zero-loan meetings by predicting each from other securities exactly as above.
 
@@ -168,17 +168,17 @@ Sample or estimate & \(n\) & Raw & Adjusted & Better & Worse & Over 20\%\\
 \tnote{Errors are medians of \(100|T_i/B_i-1|\), with \(T_i=V_i+L_i\) or \(A_i\). Better and worse are counts of strictly smaller and larger absolute errors. The last column counts adjusted errors over 20\%. Rows can overlap. The close-peer check requires at least two estimates with control windows of at most fourteen days.}
 \end{table}
 
-\subsection{Where the adjustment fails}
+\subsection{Limits of the scale adjustment}
 
 The first six rows of Table~\ref{tab:peers} contain the central comparison. Of the 82 positive loans, 49 exceed the entire peer estimate before a single vote is added. After the adjustment none does. The median error is then 0.563\%, close to the 0.516\% for the 1,421 comparable zero-loan meetings. More informative than that proximity is the frequency of large discrepancies. Raw errors exceed 20\% in 54 positive cases. One remains after adjustment.
 
-That case is Ralph Lauren on August 3, 2023. The 2,054 votes and 18,180 loaned shares add to 20,234, close to a peer estimate of 20,684. Dividing by nine gives a total of 4,074. A rule that acts solely on exact multiples loses about four fifths of the position. The two other deteriorations concern very small loans, for U.S. Bancorp and CenterPoint Energy in April 2025. I retain all three in every aggregate for which they qualify. In particular, the proposed rule should not be applied silently to an individual filing.
+That case is Ralph Lauren on August 3, 2023. The 2,054 votes and 18,180 loaned shares add to 20,234, close to a peer estimate of 20,684. Dividing by nine gives a total of 4,074. A rule that acts solely on exact multiples loses about four fifths of the position. The two other deteriorations concern very small loans, for U.S. Bancorp and CenterPoint Energy in April 2025. We retain all three in every aggregate for which they qualify. In particular, the proposed rule should not be applied silently to an individual filing.
 
-For I and Fidelity, I form benchmarks from the two other funds in the set consisting of I, Vanguard and Fidelity. Dividing every positive multiple of 25 by 25 raises the median error from 0.688\% to 0.972\% for I and from 0.312\% to 0.910\% for Fidelity. The number of errors over 20\% rises from 20 to 27 and from 5 to 18, respectively. The apparent divisibility has the opposite economic implication here. Independent position evidence is essential.
+For I and Fidelity, we form benchmarks from the two other funds in the set consisting of I, Vanguard and Fidelity. Dividing every positive multiple of 25 by 25 raises the median error from 0.688\% to 0.972\% for I and from 0.312\% to 0.910\% for Fidelity. The number of errors over 20\% rises from 20 to 27 and from 5 to 18, respectively. The apparent divisibility has the opposite economic implication here. Independent position evidence is essential.
 
 \section{A second measurement from portfolio disclosures}
 
-A portfolio disclosure provides a second estimate of how many shares S held, using the same fund on a nearby date. In the SEC's quarterly Form N-PORT data I select March 31 statements in 2024, 2025 and 2026 and match them to April--June meetings of that calendar year \cite{Port,Archive}. The screen keeps positive long common-equity positions measured in shares and valued in dollars, with a unique security match. These are cross-sections of holdings, available after the relevant decisions. They are a retrospective check.
+A portfolio disclosure provides a second estimate of how many shares S held, using the same fund on a nearby date. In the SEC's quarterly Form N-PORT data we select March 31 statements in 2024, 2025 and 2026 and match them to April--June meetings of that calendar year \cite{Port,Archive}. The screen keeps positive long common-equity positions measured in shares and valued in dollars, with a unique security match. These are cross-sections of holdings, available after the relevant decisions. They are a retrospective check.
 
 Write \(H_i\) for the March holding. Two comparisons serve different purposes. The first treats \(H_i\) itself as a benchmark, with no use of the votes to estimate a scale. It is vulnerable to a large creation or redemption of ETF shares. The second uses the fund's other positions to estimate a common change in scale. Set
 \[
@@ -202,9 +202,9 @@ Benchmark & \(n\) & Raw & Adj. & Raw tail & Adj. tail & \(n\) & Error\\
 \tnote{March uses \(H_i\) directly. Local uses \(B_i^{\rm Mar}\). Errors are median absolute percentage discrepancies. Tails count discrepancies over 20\%. G uses S's rule without refitting.}
 \end{table}
 
-Of 66 positive S meetings in the three spring windows, 61 match. The five missing securities are Whirlpool, Garmin, Norwegian Cruise Line, Celanese and Paycom Software. I leave them unmatched. In 36 of the 61 the loan alone exceeds the March position. After division none does. The local estimate reduces the adjusted median discrepancy further, to 0.442\%. The four spring matches with positive loans for G also improve, but only four of its nine positive loans enter. Both positive loans for G in the final filing fail the eleven test. Portfolio coverage and divisibility can both change across funds.
+Of 66 positive S meetings in the three spring windows, 61 match. The five missing securities are Whirlpool, Garmin, Norwegian Cruise Line, Celanese and Paycom Software. We leave them unmatched. In 36 of the 61 the loan alone exceeds the March position. After division none does. The local estimate reduces the adjusted median discrepancy further, to 0.442\%. The four spring matches with positive loans for G also improve, but only four of its nine positive loans enter. Both positive loans for G in the final filing fail the eleven test. Portfolio coverage and divisibility can both change across funds.
 
-\subsection{A check that ignores divisibility}
+\subsection{Comparison without divisibility restrictions}
 
 For each segment, apply a single common divisor \(k\) to \emph{every} positive loan, even where it leaves a fractional remainder. For each benchmark \(B\), minimize
 \[
@@ -237,7 +237,7 @@ The peer comparison selects 9, 11 and 11. So does the comparison using local Mar
 
 \subsection{Loan values in a single issuer}
 
-At Pinnacle West there is a further check. Let \(D\) be the March market value of the position and \(J\) the dollar value of securities on loan from Item C.12.c of Form N-PORT. Then \(HJ/D\) converts the loan to shares at the holding's average unit value. This conversion presumes a common valuation price. It need not yield an integer, so I show the arithmetic without rounding it to create a match.
+At Pinnacle West there is a further check. Let \(D\) be the March market value of the position and \(J\) the dollar value of securities on loan from Item C.12.c of Form N-PORT. Then \(HJ/D\) converts the loan to shares at the holding's average unit value. This conversion presumes a common valuation price. It need not yield an integer, so we show the arithmetic without rounding it to create a match.
 
 \begin{table}[htbp]
 \caption{Pinnacle West Capital, fund S}\label{tab:pnw}
@@ -255,15 +255,15 @@ Year & Votes & Loan & \(k\) & \(L/k\) & \(HJ/D\) & \(A\) & \(H\)\\
 
 In 2026 the difference is 518 shares, although the two totals differ by over 31,000. Another exact match occurs in a different portfolio. At Albemarle in 2024, G shows 89 votes and a loan of 7,209. One ninth of 7,209 is 801, the March loan equivalent in a position of 900 shares. Exact agreement on the loan can coexist with movement in the rest of the position.
 
-\section{A second break, in iShares}\label{sec:compare}
+\section{A second scale change in iShares}\label{sec:compare}
 
 The failure of a common divisor of 25 for I makes a useful negative control. It leaves open a more difficult possibility. Averaging over three filings could hide a change in the last one, and a restriction to whole shares could discard evidence of it.
 
-Round each positive loan of I to the nearest integer for this diagnostic alone. Of the 79 values in the last filing, 60 round to hundreds, with 59 of these divisible by 200. Remove all 60. Each of the remaining 19 is even and their greatest common divisor is two. The largest distance from a reported count to its rounded integer is \(10^{-5}\) shares. In the first two filings the off-hundred counts are 57 and 48, of which 14 and 21 round to even numbers. Some first-year observations have material fractional parts. I retain the original counts for every position and ranking calculation.
+Round each positive loan of I to the nearest integer for this diagnostic alone. Of the 79 values in the last filing, 60 round to hundreds, with 59 of these divisible by 200. Remove all 60. Each of the remaining 19 is even and their greatest common divisor is two. The largest distance from a reported count to its rounded integer is \(10^{-5}\) shares. In the first two filings the off-hundred counts are 57 and 48, of which 14 and 21 round to even numbers. Some first-year observations have material fractional parts. We retain the original counts for every position and ranking calculation.
 
-\subsection{Testing a factor of two against a different source}
+\subsection{Independent evidence on the factor of two}
 
-I chose two as a candidate for the final filing after seeing the peer estimates and the integer pattern. I then matched the fund to its own portfolio statements. Table~\ref{tab:comp} applies the same candidate to the two earlier springs as well. The loss is the median absolute discrepancy between \(V+L/k\) and the local holding estimate, divided by that estimate. A meeting enters if the loan is positive and the holding estimate exists, irrespective of closeness to an integer.
+We chose two as a candidate for the final filing after seeing the peer estimates and the integer pattern. We then matched the fund to its own portfolio statements. Table~\ref{tab:comp} applies the same candidate to the two earlier springs as well. The loss is the median absolute discrepancy between \(V+L/k\) and the local holding estimate, divided by that estimate. A meeting enters if the loan is positive and the holding estimate exists, irrespective of closeness to an integer.
 
 \begin{table}[htbp]
 \centering
@@ -289,7 +289,7 @@ An observation with a tiny loan can be fitted almost equally well by several sca
 
 The portfolio statement also permits a direct check on the loan. In 33 of the 59 matches the March loan value is positive. Six loan equivalents \(HJ/D\) lie within 0.01 share of \(L/2\), including Revvity. None lies within that distance of \(L\). At Super Micro Computer the two measurements tell different stories. The votes plus half the loan give 6,416,701 shares, near the local estimate of 6,413,069. But half the loan gives 5,672,355 shares out, well above the March loan equivalent of 3,940,768. A good estimate of total holdings can coexist with a poor estimate of the loan on another date.
 
-\subsection{The rest of the reporting year}
+\subsection{Evidence from the remaining reporting period}
 
 For each of the other three quarters, match meetings to the preceding quarter-end holdings. Restrict controls to the same fund and meeting quarter. If there are fewer than 25 other eligible zero-loan controls, use them all. This check uses at least 15 controls for each of the 16 matched positive loans of I. The last control can be 69 days away. Trading and fund flows have considerable scope to affect these comparisons.
 
@@ -297,7 +297,7 @@ The improvement for I survives outside the spring quarter. At the July 31, 2025 
 
 One failure dwarfs the median improvement. For ServiceNow in May 2026, I has roughly 42,283 votes and a loan of 113,200. Even the full sum is tiny compared with a local estimate of 12.72 million. At The Trade Desk in September 2025, 32,528 votes and a loan of 326,236 also leave an unusually large shortfall against the peer estimate. A smaller loan worsens either shortfall. Both meetings stay in the principal calculation.
 
-\section{Can addition across voting blocks explain the multiples?}\label{sec:add}
+\section{Aggregation across voting blocks as a source of multiples}\label{sec:add}
 
 Two vote instructions can belong to one reporting block. If one instruction has 999 votes for a director and a second has one vote against, a block can carry 1,000 votes and just one loan field. Conversely, separate blocks for the same proposal can contribute separate loan fields. The panel sums those fields once per retained block. Counting instructions alone gives the wrong test for this mechanism.
 
@@ -322,11 +322,11 @@ I, 2026 & 6,607 & 6,515 & 92 & 79 & 848 & 20\\
 \tnote{The meeting column uses the divisibility rule for S and the nearest-even diagnostic for I. Costs use \(m=9\) or 11 for S and 2 for I. \(N\) counts the whole published series before any position screen. The upper bounds require the coverage condition in the text.}
 \end{table}
 
-Table~\ref{tab:room} uses Vote Scores' series record counts \cite{Series}. Its methodology distinguishes a matter record from the instructions within it and discusses records without votes \cite{VS}. I assume that these totals cover all blocks the panel could have used within the series. Records left out of the public count or a different treatment of a shared series could invalidate the bound. Conditional on coverage, at least 73 of the 76 S meetings that pass the rule have too little room, collectively, for the repeated-copy explanation. Requiring just two contributing blocks on every proposal gives upper bounds of 9, 7 and 0 positive meetings in the three S filings, respectively. A mixture of a large inherited value and small additions is a different mechanism.
+Table~\ref{tab:room} uses Vote Scores' series record counts \cite{Series}. Its methodology distinguishes a matter record from the instructions within it and discusses records without votes \cite{VS}. We assume that these totals cover all blocks the panel could have used within the series. Records left out of the public count or a different treatment of a shared series could invalidate the bound. Conditional on coverage, at least 73 of the 76 S meetings that pass the rule have too little room, collectively, for the repeated-copy explanation. Requiring just two contributing blocks on every proposal gives upper bounds of 9, 7 and 0 positive meetings in the three S filings, respectively. A mixture of a large inherited value and small additions is a different mechanism.
 
-\subsection{What the size of one vote instruction implies}
+\subsection{Restrictions from individual voting instructions}
 
-A second calculation dispenses with aggregate record counts. The 2026 Equal Shares export \cite{Lots} offers a separate extraction of the voting instructions. I call a quantity attached to one instruction a lot. Match on accession, security, meeting day and normalized proposal text. There are 8,901 export rows for S and 6,192 distinct matched proposal keys. All 6,192 panel rows match. On every one, total votes, votes for, and votes against including withhold agree to \(10^{-5}\) share. Of 306 proposals carrying a positive loan, 147 have one lot, 156 have two and three have three. Did a second lot contribute a second loan field?
+A second calculation dispenses with aggregate record counts. The 2026 Equal Shares export \cite{Lots} offers a separate extraction of the voting instructions. We call a quantity attached to one instruction a lot. Match on accession, security, meeting day and normalized proposal text. There are 8,901 export rows for S and 6,192 distinct matched proposal keys. All 6,192 panel rows match. On every one, total votes, votes for, and votes against including withhold agree to \(10^{-5}\) share. Of 306 proposals carrying a positive loan, 147 have one lot, 156 have two and three have three. Did a second lot contribute a second loan field?
 
 \begin{proposition}\label{prop:mass}
 Suppose the parser retains only blocks with at least \(\alpha\) times the largest candidate vote total at the meeting, where \(0<\alpha\le1\). All vote quantities are nonnegative. A proposal has published vote total \(V>0\). Suppose a list of lots covers the retained instructions except for vote mass \(U\). Each covered amount must fit in a distinct listed lot. Let \(R\) be the sum of the listed lots other than a largest one. If at least \(m\ge2\) blocks contributed, then
@@ -366,7 +366,7 @@ Vanguard & 6,737 & 6,737 & 23 & 17 & 19 & 23\\
 
 The tests give the same 842 of 848 positive proposals for I. Six remain open, four at ServiceNow and two at The Trade Desk. At 77 of 79 positive I meetings every proposal passes, and at 78 at least one passes. Vanguard illustrates how the assumptions differ. A large linked lot can be decisive even when the two sets of small instructions differ. The tests concern the number of surviving additions to a panel row. They leave open the quantity carried by any one XML field, the treatment of shares before a block is produced, and any omitted votes.
 
-\section{Ranking the funds when both scales can change}\label{sec:rank}
+\section{Fund rankings under joint scale uncertainty}\label{sec:rank}
 
 Pair S and I by security and meeting date, once per common key. The outcome is the arithmetic mean of \(r=L/(V+L)\) across the paired meetings, including zeros. Table~\ref{tab:both} changes only the loan fields. S uses its date rule on exact multiples. I uses half the original loan in the last filing and the full amount in earlier ones.
 
@@ -393,7 +393,7 @@ The first version's three annual reversals are a property of the S-only calculat
 
 The two extreme position shortfalls have appreciable influence on a comparison this close. Omitting the September 2025 Trade Desk and May 2026 ServiceNow meetings turns the 2026 S-only gap positive at 0.280 points. With both adjustments the gap rises to 1.001 points. The pooled gap after both adjustments stays negative at \(-0.159\) points. This exclusion was selected after inspection.
 
-\subsection{Which loans have leverage?}
+\subsection{Influence of individual loans on the ranking}
 
 For a divisor \(k>1\) the reduction in a measured fraction is
 \[
@@ -406,7 +406,7 @@ This also gives a simple sensitivity calculation for the original S-only compari
 
 Every positive scale preserves the number of meetings with a positive loan, 81 for S and 284 for I in the paired sample. Across all 82 positive S meetings, including one outside that sample, the number with a loan fraction above one half falls from 51 to 34. The number above 99\% falls from 13 to zero.
 
-\section{What five exceptional meetings imply}\label{sec:five}
+\section{Effect of five exceptional meetings}\label{sec:five}
 
 A comparison of two specific adjustments might persuade a reader who already accepts the two scales. Can a reader who accepts neither recover any ordering at all? For the final filing, give S and I arbitrary positive multipliers \(x,y\) on their loan counts. A multiplier is the reciprocal of a divisor. The original observation is \((1,1)\), and the joint adjustment in Table~\ref{tab:both} is \((1/11,1/2)\). For fund \(j\) at meeting \(i\) write
 \[
@@ -463,21 +463,21 @@ F5 & March 12 & \(y_{\max}\) & \((cV_{Si}/q_i-V_{Ii})/L_{Ii}\)\\
 \tnote{The first two meetings have \(L_I=0\), the last two \(L_S=0\). The replication file \texttt{rectangle.csv} gives the rational corner coordinates.}
 \end{table}
 
-The rectangle excludes \((1/11,1/2)\). Minimizing the number of exceptions places considerable weight on which side of a tolerance boundary a meeting falls. At eight exceptions the marginal ranges widen to about \([0.08310,0.09867]\) and \([0.46150,0.64822]\). Their enclosing rectangle gives outer bounds of 0.3868 and 0.8177 points for the gap. The eight-exception feasible set need only be a union of polygons. To check its coordinate extrema I bound each coordinate above by the ninth smallest individual upper endpoint for that coordinate. Exceeding it loses at least nine meetings. Within that box each fixed choice of exemptions gives a compact polygon, possibly degenerate or empty. Enumerating pairwise boundary intersections, including the box edges, therefore suffices. The feasible vertices have strictly positive coordinates.
+The rectangle excludes \((1/11,1/2)\). Minimizing the number of exceptions places considerable weight on which side of a tolerance boundary a meeting falls. At eight exceptions the marginal ranges widen to about \([0.08310,0.09867]\) and \([0.46150,0.64822]\). Their enclosing rectangle gives outer bounds of 0.3868 and 0.8177 points for the gap. The eight-exception feasible set need only be a union of polygons. To check its coordinate extrema we bound each coordinate above by the ninth smallest individual upper endpoint for that coordinate. Exceeding it loses at least nine meetings. Within that box each fixed choice of exemptions gives a compact polygon, possibly degenerate or empty. Enumerating pairwise boundary intersections, including the box edges, therefore suffices. The feasible vertices have strictly positive coordinates.
 
-\subsection{A bad benchmark or a bad loan?}
+\subsection{Benchmark discrepancies and loan discrepancies}
 
 At the five-exception budget all five failures have a positive loan only for I. Dropping the five meetings raises the smallest possible gap to 0.9194 points on the other 466. Suppose instead they keep their weights but their five loan fractions for I can be chosen freely. To erase the lead, these fractions must average at least 85.69\%. To see this, minimize the sum of the other differences at \(x_{\min},y_{\max}\). This gives 4.28458, so the exact required average rounds to \(4.28458/5=0.856916\). Such a choice is feasible if an arbitrary fraction between zero and one is allowed on every positive exceptional loan.
 
 There is a large difference between this freedom and a modest error in scales. Multiply \(y\) on each of the five exceptions by at most \(b\). At the same corner, replacing each exceptional fraction by \(r_{Ii}(b y_{\max})\) is most favorable to I. Their sum increases continuously in \(b\). It falls short at \(b=250\) and exceeds the required amount at \(b=251\). Three of the five meetings have very small loan fractions under the common scale. Taking the unrestricted limit changes those three observations radically.
 
-\section{How many exceptions can change the sign?}\label{sec:count}
+\section{Minimum number of exceptions for a sign reversal}\label{sec:count}
 
 A portfolio estimate may miss when the votes and loans are measured consistently. An error in a loan can change the outcome even after dropping the position restriction. To measure both effects, let \(E\subseteq A\) denote the meetings excused from \eqref{eq:fit}. For \(i\notin E\), keep the common multipliers \(x,y\). On \(E\), let the multipliers vary by meeting over \([x/b,bx]\) and \([y/b,by]\), with \(b\ge1\). When \(b=1\) the loan scales remain common everywhere. In a separate unrestricted model each exceptional positive loan fraction may be any number in \([0,1]\). A reported zero stays zero.
 
 Write \(K_0(c)\) for the least \(|E|\) that permits a fit on \(A\setminus E\), with no restriction on the sign. Write \(K_b(c)\) for the least \(|E|\) that also permits a nonpositive total difference, evaluated using the permitted scales at each meeting. Write \(K_*(c)\) for the analogous unrestricted threshold. Each minimization ranges over \emph{all} positive real \(x,y\). The unit counted is a security at a meeting, even when both funds change scale there.
 
-These questions belong to the broader study of identification with corrupted observations \cite{HM}. The present calculation is finite. The set of admissible scales is identified by explicit inequalities. I use rectangular subdivision as in bounded-error estimation \cite{JW}. The useful structure here is that both the ratio and the objective move in the same coordinate directions, and that the two possible effects of exempting one meeting can be accounted for together.
+These questions belong to the broader study of identification with corrupted observations \cite{HM}. The present calculation is finite. The set of admissible scales is identified by explicit inequalities. We use rectangular subdivision as in bounded-error estimation \cite{JW}. The useful structure here is that both the ratio and the objective move in the same coordinate directions, and that the two possible effects of exempting one meeting can be accounted for together.
 
 \begin{proposition}\label{prop:sub}
 At a fixed pair \((x,y)\) define
@@ -537,7 +537,7 @@ The positive quadrant is unbounded. Put \(u=x/(1+x)\) and \(v=y/(1+y)\). In the 
 
 For a proposed minimum \(K\) supply a positive rational pair and a set of \(K\) exemptions. To exclude budgets below \(K\), start with the whole square. Discard a rectangle if it has at least \(K\) mandatory failures or the lower bound in Proposition~\ref{prop:sub} for \(k=K-1\) is strictly positive. For fit alone use only the count. Bisect the remaining rectangles. A finite cover by discarded rectangles proves minimality. A depth limit without such a cover would leave the case undecided.
 
-For this calculation I measure votes and loans in units of \(10^{-5}\) share, taking the nearest unit in the original panel. The medians and strip tests use exact rational arithmetic. For the sum test, round each S fraction down and each I fraction up to a grid of \(10^{-12}\) before taking the minimum. At a proposed witness use exact fractions. The grid can weaken an exclusion but cannot manufacture one.
+For this calculation we measure votes and loans in units of \(10^{-5}\) share, taking the nearest unit in the original panel. The medians and strip tests use exact rational arithmetic. For the sum test, round each S fraction down and each I fraction up to a grid of \(10^{-12}\) before taking the minimum. At a proposed witness use exact fractions. The grid can weaken an exclusion but cannot manufacture one.
 
 A separate implementation reads the vote data again, rebuilds the medians, and works in coordinates \(10x/(1+10x)\) and \(2y/(1+2y)\). It splits both axes together and uses a \(10^{-10}\) outward grid. In place of sorting, it keeps the minimum sum for each exact number of exemptions used so far. For an optional meeting take the lesser of adding \(d_i\) at the current count and adding \(e_i\) from one count below. A mandatory meeting permits only the latter. This implementation checks all 114 minima and rational examples using 8,490 boxes. The two programs share the model and the input release.
 
@@ -566,7 +566,7 @@ This is a sharp bound for the specified information and real-valued loans. An in
 
 \subsection{Two peers outside the ranking}
 
-For S choose \(U_i\) to be a factor \(c\) times the larger available estimate from Vanguard and Fidelity. This excludes I, whose mean supplies the other side of the ranking. Impose the restriction on every usable row, regardless of divisibility. The use of the larger estimate loosens the cap whenever peers differ. To give the factors empirical scale, I also count how often, on a zero-loan S meeting, the vote count alone exceeds the proposed limit. Each of those positions was excluded when estimating its own limit.
+For S choose \(U_i\) to be a factor \(c\) times the larger available estimate from Vanguard and Fidelity. This excludes I, whose mean supplies the other side of the ranking. Impose the restriction on every usable row, regardless of divisibility. The use of the larger estimate loosens the cap whenever peers differ. To give the factors empirical scale, we also count how often, on a zero-loan S meeting, the vote count alone exceeds the proposed limit. Each of those positions was excluded when estimating its own limit.
 
 \begin{table}[htbp]
 \caption{Upper bounds for S without integer adjustments}\label{tab:bounds}
@@ -588,7 +588,7 @@ Two boundaries are informative. First, at a factor of 1.40 the restriction permi
 
 The control observations describe realized benchmark errors on positions without reported loans. A security selected for lending can have much larger errors. The table therefore reports a deterministic frontier, with no probability attached to the number of exceptions. The gap at five exceptions is particularly slender. A change of about 0.015 percentage points in the comparator would exhaust it.
 
-\subsection{What if the vote count is incomplete?}
+\subsection{Sensitivity to incomplete vote counts}
 
 The computation also works if reported votes are a lower bound on counted votes. Suppose the feasible vote \(v_i\) lies above a positive floor \(v_i^-\), with equality allowed. Hold the proposed caps and the peer means fixed. On each row the objective decreases with \(v_i\), and lowering \(v_i\) makes the cap easier to satisfy. Hence the sharp upper mean is obtained by setting \(v_i=v_i^-\) everywhere, then applying Proposition~\ref{prop:bound} to those floors. The convention for a cap below the vote is fixed in advance using the floor. In particular, allowing additional uncounted instructions while keeping \(v_i^-=V_i\) leaves the upper bound unchanged.
 
@@ -600,10 +600,10 @@ The comparator now makes a substantial difference. After halving I in the final 
 
 A zero-loan screen and a ranking of loan fractions require different checks. Every rescaling considered for the point comparisons preserves the former. The latter can turn on a measurement change in a single year's comparison fund. At the best fit in Section~\ref{sec:five}, the identities of the five exceptional meetings are fixed. Treating their position estimates as unreliable leaves a narrow interval for the gap. Treating the loan fractions there as unrestricted admits either sign. This distinction is large enough to matter even for a fixed set of suspect observations.
 
-For the final SPDR filing the instruction sizes and the number of available records leave little room for repeated addition at the last stage of the parser. The next informative observation would be the loan quantity attached to each original block before consolidation, linked to the fund's position on the actual record date. That would separate a large input from an erroneous match and a change in the portfolio between dates. Pending that reconciliation I would retain the reported quantities alongside both scale sensitivities and distinguish the two kinds of exception.
+For the final SPDR filing the instruction sizes and the number of available records leave little room for repeated addition at the last stage of the parser. The next informative observation would be the loan quantity attached to each original block before consolidation, linked to the fund's position on the actual record date. That would separate a large input from an erroneous match and a change in the portfolio between dates. Pending that reconciliation we would retain the reported quantities alongside both scale sensitivities and distinguish the two kinds of exception.
 
 \section*{Acknowledgment}
-Astra, an OpenAI AI assistant, identified the original discrepancy and the change in the comparison fund, developed the empirical checks and bounds, examined the public sources, wrote and reran the analysis and verification programs, and prepared and revised this manuscript. The separate implementations were produced and run by the same assistant.
+Astra, an AI assistant from OpenAI, identified the original discrepancy and the change in the comparison fund, developed the empirical checks and bounds, examined the public sources, wrote and reran the analysis and verification programs, and prepared and revised this manuscript. The separate implementations were produced and run by the same assistant.
 
 \begin{thebibliography}{99}
 \bibitem{LZ}
