@@ -14,7 +14,7 @@ The paper gives bounds on how much vote mass must be missing from a match to an 
 
 **代理投票数据中借出股数的尺度变化**　同一基金的借出股数为什么会超过推算的持仓？在基金之间比较借出比例时，若对照基金也换了计量单位，排名会变吗？第二版对照两套投票数据和六个季度的持仓，逐项检验合并投票记录的解释，算出让排名改变最少得放宽多少场会议的条件。
 
-## Reproduce the results
+## Reproduction of the results
 
 Use 64-bit CPython 3.12 and run the commands from the repository root. The main run uses only the standard library, two included portfolio extracts and three public downloads totaling about 11.3 MB. A warm cache works offline. No files from the two downloaded code repositories are executed. The voting data, parser and extracted lots use the checksums in [ledger.py](ledger.py), [blocks.py](blocks.py) and [the lot manifest](data/lotfiles.json).
 
@@ -37,7 +37,7 @@ python -B nport.py --cache cache --output rebuilt-holdings
 
 Build [paper.tex](paper.tex) with [exhibits.tex](exhibits.tex) in the same directory. Run `xelatex -no-shell-escape -halt-on-error paper.tex` three times. The reference build used TeX Live 2024 with Times New Roman and TeX Gyre Termes Math. PDF metadata may vary.
 
-## Where to look
+## Data and replication files
 
 - [ledger.py](ledger.py), [design.py](design.py) and [analysis.py](analysis.py) reproduce the original screens, scan, peer estimates, losses, S-only ranking and one-sided caps. [exhibits.py](exhibits.py) supplies the original table rows and figure.
 - [units.py](units.py) checks the comparator against portfolio statements and outside peers. It gives the four matched rankings, the two shortfall exclusions and the effect of changing the comparator on the pooled bounds.
@@ -48,4 +48,4 @@ Build [paper.tex](paper.tex) with [exhibits.tex](exhibits.tex) in the same direc
 
 Nie, Zirun (2026). *A scale break in a public proxy voting panel*. Version 2.0. [Fixed release](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v2.0).
 
-Astra, an OpenAI AI assistant, identified the discrepancies, developed the tests and proofs, inspected the sources, wrote and ran the analysis and verification programs, and prepared and revised the manuscript. Both implementations were run by the same assistant.
+Astra, an AI assistant from OpenAI, identified the discrepancies, developed the tests and proofs, inspected the sources, wrote and ran the analysis and verification programs, and prepared and revised the manuscript. Both implementations were run by the same assistant.
