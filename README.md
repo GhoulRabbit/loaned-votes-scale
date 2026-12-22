@@ -1,48 +1,51 @@
 # A scale break in a public proxy voting panel
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 17 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 22 December 2026 · Version 2.0
 
-[Paper](paper.pdf) · [Article page](https://ghoulrabbit.github.io/loaned-votes-scale/) · [Source records](DATA.md) · [Verification](REPRODUCED.txt) · [Release](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0)
+[Article](https://ghoulrabbit.github.io/loaned-votes-scale/) · [PDF](paper.pdf) · [Version 2.0](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0) · [Data and definitions](DATA.md) · [Replication record](REPRODUCED.txt)
 
-## How can a fund report more shares on loan than it holds?
+**Can reported shares on loan exceed estimated holdings?** At Pinnacle West, a public Form N-PX panel has 972,257 shares out for an index fund. Its nearby Form N-PORT statement implies 88,387. The former is exactly eleven times the latter. In the prior year the multiple at the same company is nine. Across 82 positive loans for that fund, a rule fitted to earlier filings reduces the median discrepancy with index peers from about 270% to 0.56%. One exact multiple fails badly.
 
-A public Form N-PX panel implies a loan larger than the estimated fund position at 49 of 82 meetings with positive loans for one S&P 500 ETF. Exact multiples of 9 give way to multiples of 11 within a reporting year. Applying the fitted rule reduces the median absolute discrepancy with three index peers from 269.986% to 0.563%. Nearby Form N-PORT holdings give a second test.
+**What changed in version 2?** The comparison fund also changes scale. Halving the iShares loan counts in spring 2026 reduces the median absolute relative discrepancy with 59 portfolio-based estimates from 3.35% to 0.32%. In the first version the comparator was held fixed. Applying the adjustment to both funds preserves the reversal of the pooled comparison but changes the last year's conclusion. The [matched gaps](results/joint.csv) retain all four calculations.
 
-The rule fails badly at Ralph Lauren. The paper keeps that failure and bounds the result without requiring any divisor. On 1,471 matched meetings, a cap of 120% of the larger available Vanguard and Fidelity prediction allows five arbitrary exceptions before the ordering can reverse back. Six can suffice. This statement holds with the comparator fixed, votes as floors, loans as ceilings and the specified cap model. It concerns the panel statistic. Reconciliation of the individual filing blocks remains open.
+The paper gives bounds on how much vote mass must be missing from a match to an independent extraction if a published proposal combines multiple blocks. With a 10% threshold on block size, eleven blocks would require over 49.71% unaccounted votes on each positive SPDR proposal in the last reporting year. This restricts one possible mechanism. The work studies a research panel and leaves the original loan fields and record-date holdings open to reconciliation.
 
-**代理投票数据中借出股数的尺度变化**　基金借出股数为何超过持仓？研究对照同指数基金和季度持仓，检验 9 倍与 11 倍的规律，保留反例，并量化借出比例排名对计量误差的敏感性。
+**How much can the ranking change with two unknown scales?** Section 9 identifies five necessary exceptions and an exact rectangle for the two scales. Section 10 checks all positive real choices. At a relative tolerance factor of 1.10 the minimum number of exceptions is five to fit the position ratios, 22 to put SPDR at or below iShares with common loan scales, and 13 to do so if each exceptional pair may also change scales by a factor of two. The [minimum counts](results/minimum_exceptions.csv) come with checkable rational examples. The tolerances are sensitivity assumptions.
 
-## Reproduction
+**代理投票数据中借出股数的尺度变化**　同一基金的借出股数为什么会超过推算的持仓？在基金之间比较借出比例时，若对照基金也换了计量单位，排名会变吗？第二版对照两套投票数据和六个季度的持仓，逐项检验合并投票记录的解释，算出让排名改变最少得放宽多少场会议的条件。
 
-Use 64-bit CPython 3.12 in this directory. The main replication needs the standard library, the included March crosswalk and one hash-checked download of 7,630,294 bytes from the public voting panel. For an offline run place the pinned file in a directory of your choice under the name `votes.csv.gz`. All scripts accept the cache path shown below, except the stand-alone deterministic tests.
+## Reproduce the results
+
+Use 64-bit CPython 3.12 and run the commands from the repository root. The main run uses only the standard library, two included portfolio extracts and three public downloads totaling about 11.3 MB. A warm cache works offline. No files from the two downloaded code repositories are executed. The voting data, parser and extracted lots use the checksums in [ledger.py](ledger.py), [blocks.py](blocks.py) and [the lot manifest](data/lotfiles.json).
 
 ```text
 python -B -S tests.py
 python -B -S replicate.py --cache cache
+python -B -S verify.py --cache cache
 python -B -S replicate.py --cache cache --output rebuilt
 ```
 
-The first replication checks ten CSV files and the LaTeX exhibits byte for byte. The second writes a fresh directory that must not exist. It works with the archived result files and exhibits removed. The input lock for the bundled crosswalk is in [replicate.py](replicate.py). Results use fixed decimal rounding. Use the recorded interpreter for exact byte comparisons.
+The second command compares all 25 result CSVs and the generated LaTeX exhibits byte for byte. The third rereads the raw votes and checks each of 114 minima with a different subdivision and dynamic program. It needs the archived table and the cached panel. The fourth creates a new output directory from inputs alone. The directory must be absent. Keep assertions enabled.
 
-For the separate holdings audit, install DuckDB 1.4.4 in an isolated Python 3.12 environment. This step reads twelve additional files totaling 787,051,336 bytes. [nport.py](nport.py) verifies each SHA-256 before querying it. An existing cache works offline.
+To rebuild both portfolio extracts, use DuckDB 1.4.4 in a Python 3.12 environment. This optional check needs 24 more files totaling 1,544,643,120 bytes. [nport.py](nport.py) checks every file against [the N-PORT manifest](data/nport.json). It can share the same cache.
 
 ```text
 python -m pip install duckdb==1.4.4
 python -B nport.py --cache cache
-python -B nport.py --cache cache --out rebuilt/march.csv
+python -B nport.py --cache cache --output rebuilt-holdings
 ```
 
-Build the PDF from [paper.tex](paper.tex) and [exhibits.tex](exhibits.tex) with XeLaTeX three times using `xelatex -no-shell-escape -halt-on-error paper.tex`. The reference environment used TeX Live 2024, Times New Roman and TeX Gyre Termes Math. PDF metadata may vary at build time.
+Build [paper.tex](paper.tex) with [exhibits.tex](exhibits.tex) in the same directory. Run `xelatex -no-shell-escape -halt-on-error paper.tex` three times. The reference build used TeX Live 2024 with Times New Roman and TeX Gyre Termes Math. PDF metadata may vary.
 
-## Reading the evidence
+## Where to look
 
-- [Ledger](ledger.py) groups proposal rows, screens inconsistencies and keeps one pair of quantities per meeting key.
-- [Design](design.py) implements the calendar split, local peer estimates and sharp upper bound. [Analysis](analysis.py) generates the results. [Exhibits](exhibits.py) typesets the tables and figure.
-- [Position checks](results/checks.csv), [all divisors](results/scales.csv), [paired means](results/paired.csv), [exception budgets](results/frontier.csv) and [vote floors](results/floors.csv) separate the empirical diagnostics from conditional identification.
-- [Tests](tests.py) compare the optimizer with an exhaustive search, including time ties, single-security exclusions and all exception subsets in small examples.
+- [ledger.py](ledger.py), [design.py](design.py) and [analysis.py](analysis.py) reproduce the original screens, scan, peer estimates, losses, S-only ranking and one-sided caps. [exhibits.py](exhibits.py) supplies the original table rows and figure.
+- [units.py](units.py) checks the comparator against portfolio statements and outside peers. It gives the four matched rankings, the two shortfall exclusions and the effect of changing the comparator on the pooled bounds.
+- [blocks.py](blocks.py) checks the counts and links the four 2026 lot exports. [Uncovered vote shares](results/uncovered.csv) are signed lower bounds, with positive values informative.
+- [geometry.py](geometry.py) checks the five-exception rectangle, its corners and the projection bounds through eight exceptions. [frontier.py](frontier.py) verifies the full table. [verify.py](verify.py) imports no analysis code. [tests.py](tests.py) includes exhaustive small comparisons and boundary tests.
 
 ## Citation
 
-Nie, Zirun (2026). *A scale break in a public proxy voting panel*. Version 1.0. [Fixed archive](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v1.0).
+Nie, Zirun (2026). *A scale break in a public proxy voting panel*. Version 2.0. [Fixed release](https://github.com/GhoulRabbit/loaned-votes-scale/tree/v2.0).
 
-Astra, an OpenAI AI assistant, identified the discrepancy, developed the empirical design and proofs, checked the sources, implemented and reran the analysis and prepared the manuscript. The independent implementations in the verification record were run by the same assistant.
+Astra, an OpenAI AI assistant, identified the discrepancies, developed the tests and proofs, inspected the sources, wrote and ran the analysis and verification programs, and prepared and revised the manuscript. Both implementations were run by the same assistant.

@@ -1,62 +1,122 @@
 {
   "FUND_REPORTED_HOLDING_2024q2.parquet": {
     "file": "FUND_REPORTED_HOLDING/year=2024/quarter=2/data.parquet",
-    "size": 273361063,
-    "sha256": "f479a822d0cbec9aa197828764671f2c8a1e7925987710694e3126393f19ff3b"
+    "sha256": "f479a822d0cbec9aa197828764671f2c8a1e7925987710694e3126393f19ff3b",
+    "size": 273361063
   },
   "FUND_REPORTED_HOLDING_2025q2.parquet": {
     "file": "FUND_REPORTED_HOLDING/year=2025/quarter=2/data.parquet",
-    "size": 226341167,
-    "sha256": "749d8e7939160d4b231353e8bc17dffa140187fd8c96e6a34503293dee9ac9ff"
+    "sha256": "749d8e7939160d4b231353e8bc17dffa140187fd8c96e6a34503293dee9ac9ff",
+    "size": 226341167
+  },
+  "FUND_REPORTED_HOLDING_2025q3.parquet": {
+    "file": "FUND_REPORTED_HOLDING/year=2025/quarter=3/data.parquet",
+    "sha256": "dfca5ec0b89fa4a529af630b4044f7c5e97e51fe234a9f88b39c9c453caf0d62",
+    "size": 242431743
+  },
+  "FUND_REPORTED_HOLDING_2025q4.parquet": {
+    "file": "FUND_REPORTED_HOLDING/year=2025/quarter=4/data.parquet",
+    "sha256": "b43245dfc257a5761ab473960e11c3ae41d22e4db183a7a44c2719f09e868580",
+    "size": 215519046
+  },
+  "FUND_REPORTED_HOLDING_2026q1.parquet": {
+    "file": "FUND_REPORTED_HOLDING/year=2026/quarter=1/data.parquet",
+    "sha256": "a21bb36d837a93813991d0d5270c650254a0751ae6fea77423d3abc40a0ea3e4",
+    "size": 240570123
   },
   "FUND_REPORTED_HOLDING_2026q2.parquet": {
     "file": "FUND_REPORTED_HOLDING/year=2026/quarter=2/data.parquet",
-    "size": 227773164,
-    "sha256": "34fc6cf3790a3a22c73c65895acd537f915b5c5ce1fc7bcff9d8e1c367973b71"
+    "sha256": "34fc6cf3790a3a22c73c65895acd537f915b5c5ce1fc7bcff9d8e1c367973b71",
+    "size": 227773164
   },
   "FUND_REPORTED_INFO_2024q2.parquet": {
     "file": "FUND_REPORTED_INFO/year=2024/quarter=2/data.parquet",
-    "size": 2311751,
-    "sha256": "000576d83384f8472788f2c4d77f0b858cfa076f65cdc4516253aa24387c17f4"
+    "sha256": "000576d83384f8472788f2c4d77f0b858cfa076f65cdc4516253aa24387c17f4",
+    "size": 2311751
   },
   "FUND_REPORTED_INFO_2025q2.parquet": {
     "file": "FUND_REPORTED_INFO/year=2025/quarter=2/data.parquet",
-    "size": 2343147,
-    "sha256": "d517a928d56c260aab3bf1f35f62521b3a026d70412f6dcbda26920e6c387bec"
+    "sha256": "d517a928d56c260aab3bf1f35f62521b3a026d70412f6dcbda26920e6c387bec",
+    "size": 2343147
+  },
+  "FUND_REPORTED_INFO_2025q3.parquet": {
+    "file": "FUND_REPORTED_INFO/year=2025/quarter=3/data.parquet",
+    "sha256": "bfb4ca71ea35a5ada7a61a0a1efd49d8ffa8eb1e217bbe76226897667f90c4fd",
+    "size": 2292495
+  },
+  "FUND_REPORTED_INFO_2025q4.parquet": {
+    "file": "FUND_REPORTED_INFO/year=2025/quarter=4/data.parquet",
+    "sha256": "7202854417bfd80974fd65d55ab1a0fe80b6840eb1bbc018616e3648ff32a00b",
+    "size": 2333641
+  },
+  "FUND_REPORTED_INFO_2026q1.parquet": {
+    "file": "FUND_REPORTED_INFO/year=2026/quarter=1/data.parquet",
+    "sha256": "86eadeee88578e6e87e5b5697713f2a185395f824abeefba8fc15b3ea7cec670",
+    "size": 2300758
   },
   "FUND_REPORTED_INFO_2026q2.parquet": {
     "file": "FUND_REPORTED_INFO/year=2026/quarter=2/data.parquet",
-    "size": 2474271,
-    "sha256": "b2b5800dec8dde8354705c221758282b371266ce44259d3dba1515a5660a3f16"
+    "sha256": "b2b5800dec8dde8354705c221758282b371266ce44259d3dba1515a5660a3f16",
+    "size": 2474271
   },
   "SECURITIES_LENDING_2024q2.parquet": {
     "file": "SECURITIES_LENDING/year=2024/quarter=2/data.parquet",
-    "size": 20867545,
-    "sha256": "00072739cbee369a0463331fdadf40ac013a2283ac373e80c57fe893658b12f8"
+    "sha256": "00072739cbee369a0463331fdadf40ac013a2283ac373e80c57fe893658b12f8",
+    "size": 20867545
   },
   "SECURITIES_LENDING_2025q2.parquet": {
     "file": "SECURITIES_LENDING/year=2025/quarter=2/data.parquet",
-    "size": 16021747,
-    "sha256": "be4abc8580c78a50622e81969749d8b39c5d103a56d1251189bf3b4f6acc1829"
+    "sha256": "be4abc8580c78a50622e81969749d8b39c5d103a56d1251189bf3b4f6acc1829",
+    "size": 16021747
+  },
+  "SECURITIES_LENDING_2025q3.parquet": {
+    "file": "SECURITIES_LENDING/year=2025/quarter=3/data.parquet",
+    "sha256": "2df93dd93808edf31fc8f39d6053157fc7826f31689817b91fe2d9b196daf87f",
+    "size": 17881599
+  },
+  "SECURITIES_LENDING_2025q4.parquet": {
+    "file": "SECURITIES_LENDING/year=2025/quarter=4/data.parquet",
+    "sha256": "4f0f0929eeed317c221451d376d0b65d3cf26d91a9f0814ebbfdd4dc29706b02",
+    "size": 15620998
+  },
+  "SECURITIES_LENDING_2026q1.parquet": {
+    "file": "SECURITIES_LENDING/year=2026/quarter=1/data.parquet",
+    "sha256": "7837c3c47cf8ec01b1803d53de7ad3bf46e414571d68e9a80aad9793291274ca",
+    "size": 18455278
   },
   "SECURITIES_LENDING_2026q2.parquet": {
     "file": "SECURITIES_LENDING/year=2026/quarter=2/data.parquet",
-    "size": 15364148,
-    "sha256": "a7e4e174a1a369c80e2b515ca9c53db87e2da7fe03266bde00e349e68e98f998"
+    "sha256": "a7e4e174a1a369c80e2b515ca9c53db87e2da7fe03266bde00e349e68e98f998",
+    "size": 15364148
   },
   "SUBMISSION_2024q2.parquet": {
     "file": "SUBMISSION/year=2024/quarter=2/data.parquet",
-    "size": 62317,
-    "sha256": "3e9cc0b6a84e38683b6ab7a8070d506684033f74cbfd894bf0e62aa61bbb7b02"
+    "sha256": "3e9cc0b6a84e38683b6ab7a8070d506684033f74cbfd894bf0e62aa61bbb7b02",
+    "size": 62317
   },
   "SUBMISSION_2025q2.parquet": {
     "file": "SUBMISSION/year=2025/quarter=2/data.parquet",
-    "size": 61900,
-    "sha256": "fc3f3c1369d868202bc441413238d66e6506097d8da64ae201947f1cc440417b"
+    "sha256": "fc3f3c1369d868202bc441413238d66e6506097d8da64ae201947f1cc440417b",
+    "size": 61900
+  },
+  "SUBMISSION_2025q3.parquet": {
+    "file": "SUBMISSION/year=2025/quarter=3/data.parquet",
+    "sha256": "53c17d99f67967453027f7d7175481f50345f85c3221c2ab1dd0b99dce4e7f9c",
+    "size": 62012
+  },
+  "SUBMISSION_2025q4.parquet": {
+    "file": "SUBMISSION/year=2025/quarter=4/data.parquet",
+    "sha256": "97352e804b75ce5e59bf701a46ec34a35f39a1cc4769b94a8b97f111e9219cd4",
+    "size": 60872
+  },
+  "SUBMISSION_2026q1.parquet": {
+    "file": "SUBMISSION/year=2026/quarter=1/data.parquet",
+    "sha256": "aa5776b3080e2931f4e42eb1b031fb29f83c8548fe9faf5beb88b8e22e10a549",
+    "size": 63219
   },
   "SUBMISSION_2026q2.parquet": {
     "file": "SUBMISSION/year=2026/quarter=2/data.parquet",
-    "size": 69116,
-    "sha256": "667e873d6d17d44cf34299e4989334e66c7c057c33710e140a724fc39ea926c1"
+    "sha256": "667e873d6d17d44cf34299e4989334e66c7c057c33710e140a724fc39ea926c1",
+    "size": 69116
   }
 }

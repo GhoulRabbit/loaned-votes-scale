@@ -1,28 +1,27 @@
-Current typesetting, 15 pages
-paper.pdf SHA-256  f08a9ef4d84b199d67a88a880693fa93283523c0349553ea2be410e17ccd2066
-paper.tex SHA-256  9cdd785db1230a15d86c7de7ec4b0f36e0ecfc606d3858a1eb820f0b29eba6ae
+Reproduction record, 22 December 2026
+A scale break in a public proxy voting panel, version 2.0
 
-Original replication record for commit 68739e886d70ba5b7660e47ab6c59e106e76c8e2
+Rebuilt from a fresh copy with all results, generated exhibits and PDF
+absent. CPython 3.12.14 with assertions enabled. The main run uses the
+standard library. The vote and lot files were downloaded anew and
+verified against the pinned inputs. The two portfolio extractions used
+a separate cache of 24 previously downloaded, hash-checked Parquet files.
 
-Replication record, 17 December 2026
-A scale break in a public proxy voting panel, version 1.0
+Deterministic tests passed.
+Rebuilt 25 CSV files and the LaTeX exhibits.
+25 result files and the LaTeX exhibits match byte for byte.
+Checked 114 optima and witnesses with 8490 independent boxes.
+DuckDB 1.4.4
+march.csv 1635 rows
+other_positions.csv 1345 rows
 
-A fresh directory contained only the project files. All result files,
-the exhibits and the PDF were removed in that copy and built again.
-Verified input cache kept outside the copy.
-CPython 3.12.14, standard library for the main replication.
-10 result files and the LaTeX exhibits match byte for byte.
-The separate holdings reconstruction used DuckDB 1.4.4 with twelve
-hash-checked files. The 1,635-row March extract matches byte for byte.
-Three XeLaTeX passes, TeX Live 2024. All 14 pages agree in extracted
-layout text and in a 72 dpi rendering. Embedded Times New Roman and
-TeX Gyre Termes Math, 12 bp body.
+Both holdings extracts match byte for byte. A new XeLaTeX build using
+the regenerated exhibits matched all 25 pages in layout text and 72 dpi
+rendering. Times New Roman and TeX Gyre Termes Math are embedded.
 
-A separate arithmetic implementation checked the meeting counts,
-the two tied optimum cuts by exact integer products, the median
-position discrepancies, the matched averages, the reversion counts,
-the five/six exception boundary and the three Pinnacle West amounts.
-The panel was checked at its published snapshot. The underlying XML
-blocks were not reconstructed. Checks performed by Astra.
-PDF SHA-256  02938113a7012888de39c483dcb436946f23722c1c80fa67f758ed3c3be1b500
-LaTeX SHA-256  2db128becc71e1310ca5124e3fc6d6cbde1dbd0206ca5fa26c2ea4b4dbbe7889
+The independent implementation verifies the two-scale optima. The two
+programs were produced and run by the same AI assistant. The original
+XML loan fields have not been independently reconciled.
+
+Source, data and result file hashes are listed in SHA256SUMS.
+The first release remains available at tag v1.0.
